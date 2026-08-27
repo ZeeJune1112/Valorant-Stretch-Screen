@@ -1,0 +1,29 @@
+# Build output
+dist/
+release/
+bin/
+obj/
+*.pdb
+*.zip
+
+# Local research and test material
+research/
+design/
+diagnostics/
+staging-*/
+*.log
+self-test-report*.txt
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Local configuration
+settings.ini
+backup.ini
+*.valorantstretch.bak
