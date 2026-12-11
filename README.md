@@ -62,6 +62,8 @@
 
 ## NOTICE // 声明
 
+本仓库基于 chongchonghaoman 的 [ValorantStretch v1.15.2](https://github.com/chongchonghaoman/ValorantStretch/tree/4d45edaeb46a1d96ae86ae1ae30988cfd177a3e0)，保留上游提交历史和 [MIT 许可证](LICENSE)。页首下载入口指向上游发布页，本仓库的修改可按上文步骤从源码构建。
+
 本项目与 Riot Games、腾讯游戏无隶属或合作关系。使用第三方工具产生的风险由使用者自行承担。
 
 <p align="center">

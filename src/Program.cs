@@ -236,9 +236,7 @@ namespace ValorantStretch
             {
                 string sample = "[/Script/ShooterGame.ShooterGameUserSettings]\r\nResolutionSizeX=1280\r\nResolutionSizeY=882\r\nFullscreenMode=0\r\n";
                 string updated = ValorantConfig.UpdateSettingsText(sample, 1920, 1080, 1);
-                bool parserOk = updated.IndexOf("ResolutionSizeX=1920", StringComparison.Ordinal) >= 0 &&
-                                updated.IndexOf("ResolutionSizeY=1080", StringComparison.Ordinal) >= 0 &&
-                                updated.IndexOf("FullscreenMode=1", StringComparison.Ordinal) >= 0 &&
+                bool parserOk = updated.IndexOf("\r\nResolutionSizeX=1920\r\nResolutionSizeY=1080\r\nFullscreenMode=1\r\n", StringComparison.Ordinal) >= 0 &&
                                 updated.IndexOf("PreferredFullscreenMode=1", StringComparison.Ordinal) >= 0 &&
                                 updated.IndexOf("bUseDesktopResolutionForFullscreen=True", StringComparison.Ordinal) >= 0 &&
                                 updated.IndexOf("bShouldLetterbox=False", StringComparison.Ordinal) >= 0;
@@ -415,18 +413,28 @@ namespace ValorantStretch
                 lines.Add("NVIDIA adapter identification: FAIL - " + ex.Message);
             }
 
+            string probe = Path.Combine(AppPaths.DataDirectory, "write-test-" + Guid.NewGuid().ToString("N") + ".tmp");
             try
             {
-                Directory.CreateDirectory(AppPaths.DataDirectory);
-                string probe = Path.Combine(AppPaths.DataDirectory, "write-test.tmp");
-                File.WriteAllText(probe, "ok", Encoding.UTF8);
-                File.Delete(probe);
-                lines.Add("Local app data write: OK");
+                Dictionary<string, string> values = new Dictionary<string, string>();
+                values["Mode"] = "original";
+                KeyValueStore.Write(probe, values);
+                bool created = KeyValueStore.Read(probe)["Mode"] == "original";
+                values["Mode"] = "updated";
+                KeyValueStore.Write(probe, values);
+                bool replaced = KeyValueStore.Read(probe)["Mode"] == "updated";
+                lines.Add("Local app data write: " + (created && replaced ? "OK" : "FAIL"));
+                if (!created || !replaced) ok = false;
             }
             catch (Exception ex)
             {
                 ok = false;
                 lines.Add("Local app data write: FAIL - " + ex.Message);
+            }
+            finally
+            {
+                try { File.Delete(probe); }
+                catch { }
             }
 
             try

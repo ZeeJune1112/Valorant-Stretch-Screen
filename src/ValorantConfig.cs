@@ -784,7 +784,7 @@ namespace ValorantStretch
 
             foreach (KeyValuePair<string, string> pair in values)
             {
-                string pattern = @"(?mi)^" + Regex.Escape(pair.Key) + @"\s*=.*$";
+                string pattern = @"(?mi)^" + Regex.Escape(pair.Key) + @"[^\S\r\n]*=[^\r\n]*";
                 if (Regex.IsMatch(body, pattern))
                     body = Regex.Replace(body, pattern, pair.Key + "=" + pair.Value);
                 else

@@ -198,10 +198,17 @@ namespace ValorantStretch
             foreach (KeyValuePair<string, string> pair in values)
                 lines.Add(pair.Key + "=" + pair.Value);
             lines.Sort(StringComparer.OrdinalIgnoreCase);
-            string temp = path + ".tmp";
-            File.WriteAllLines(temp, lines.ToArray(), new UTF8Encoding(false));
-            if (File.Exists(path)) File.Delete(path);
-            File.Move(temp, path);
+            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllLines(temp, lines.ToArray(), new UTF8Encoding(false));
+                if (File.Exists(path)) File.Replace(temp, path, null);
+                else File.Move(temp, path);
+            }
+            finally
+            {
+                File.Delete(temp);
+            }
         }
     }
 
